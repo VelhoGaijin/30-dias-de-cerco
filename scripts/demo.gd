@@ -44,10 +44,10 @@ const FALLBACK := {
 	"big_night": {},
 	"wishlist_url": "",
 	"copy": {
-		"caps": "Three Bells: the demo",
-		"title": "Thanks for playing the Last Bell demo",
-		"line": "Three nights held. That was the first of thirty.",
-		"full": "The full game is thirty nights, with a convoy at the last bell.",
+		"caps": "Three Days: the demo",
+		"title": "Thanks for playing the 30 Dias de Cerco demo",
+		"line": "Three days held. That was the first of thirty.",
+		"full": "The full game is thirty days of siege, with a convoy on day 30.",
 	},
 }
 

@@ -1,4 +1,4 @@
-## Last Bell: one survivor alone in a town full of the dead (the old schoolyard game is kept for `--school`, the demo and the tests).
+## 30 Dias de Cerco: one survivor alone in a town full of the dead (the old schoolyard game is kept for `--school`, the demo and the tests).
 ## Builds the world from the baked data, runs the simulation, the camera,
 ## input, sound and HUD. The title screen is a small town at dusk (scripts/town/title_scene.gd).
 extends Node2D
@@ -51,6 +51,7 @@ const Coach := preload("res://scripts/ui/coach.gd")
 const Hints := preload("res://scripts/ui/hints.gd")
 const StoryUi := preload("res://scripts/ui/story_ui.gd")
 const RaidScene := preload("res://scripts/raid/raid_scene.gd")
+const TouchControls := preload("res://scripts/ui/touch_controls.gd")
 const PlaceFlow := preload("res://scripts/raid/place_flow.gd")
 const NightKit := preload("res://scripts/ui/night_kit.gd")
 const NightData := preload("res://scripts/sim/night_data.gd")
@@ -345,6 +346,13 @@ var _load_t := 0
 
 
 func _ready() -> void:
+	# (30 Dias de Cerco: os controles de toque do celular, por cima de
+	# tudo; o próprio overlay decide quando aparecer)
+	var touch_layer := CanvasLayer.new()
+	touch_layer.layer = 10
+	touch_layer.name = "TouchControlsLayer"
+	touch_layer.add_child(TouchControls.new())
+	add_child(touch_layer)
 	# `--town-spike` (alias `--spike-town`): the foundation's standalone scene (scripts/town/town_scene.gd, a benchmark and a look at the town); the game does not start
 	if TownBoot.wants_spike(OS.get_cmdline_user_args()):
 		set_process(false)
@@ -395,7 +403,7 @@ func _ready() -> void:
 	# off until the end of `_ready`; a headless run, the tests', has no card, no wait and does it all in one go.
 	var town_card = null
 	if town_run and DisplayServer.get_name() != "headless":
-		town_card = TownBoot.loading_card(self, "Last Bell" if _title_town else "Making the town...")
+		town_card = TownBoot.loading_card(self, "30 Dias de Cerco" if _title_town else "Making the town...")
 		set_process(false)
 		set_process_input(false)
 		set_process_unhandled_input(false)
@@ -808,7 +816,7 @@ func _ready() -> void:
 			await get_tree().process_frame
 		speed = speed_was
 		town_card.queue_free()
-	print("Last Bell ready in %d ms" % (Time.get_ticks_msec() - t0), "  " + JSON.stringify(load_ms) if town_run else "")
+	print("30 Dias de Cerco ready in %d ms" % (Time.get_ticks_msec() - t0), "  " + JSON.stringify(load_ms) if town_run else "")
 
 
 ## A frame for the loading card (a windowed town run): the bar goes to `share`, the card is drawn, and the next piece of the work comes after it. No card (a headless run, a test): nothing.
