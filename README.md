@@ -1,4 +1,4 @@
-# Last Bell
+# 30 dias de cerco
 
 A top-down zombie survival game in Godot 4.7 (GDScript). You play Ruth, a survivor who breaks into an overrun prison with three allies and clears it. Then you run it as a base for 30 days: assign jobs, build up the fence, post guards, and take raids into the dead town for scrap, food and new people. Horde nights test the walls. On day 30 a convoy arrives, and your ending depends on how you did.
 
