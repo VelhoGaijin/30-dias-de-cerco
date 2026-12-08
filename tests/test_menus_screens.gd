@@ -37,8 +37,8 @@ func test_the_title_offers_every_way_in() -> void:
 		eq(title.items[key].get_meta("title").text, words[key], "the line for %s" % key)
 		eq(title.items[key].focus_mode, Control.FOCUS_ALL, "%s can be reached by the keyboard" % key)
 	var texts := HudKit.texts(title)
-	check(texts.has("LAST") and texts.has("BELL"), "the name of the game (it is Last Bell again since the rename)")
-	check(texts.has("Hold the schoolyard for thirty nights."), "and its line")
+	check(texts.has("30 DIAS") and texts.has("DE CERCO"), "the name of the game (30 Dias de Cerco)")
+	check(texts.has("Hold the prison for thirty days."), "and its line")
 	check(is_instance_valid(title.bell), "with a bell")
 	_done(ctx)
 
