@@ -1,6 +1,6 @@
-# 30 dias de cerco
+# 30 Dias de Cerco
 
-A top-down zombie survival game in Godot 4.7 (GDScript). You play Ruth, a survivor who breaks into an overrun prison with three allies and clears it. Then you run it as a base for 30 days: assign jobs, build up the fence, post guards, and take raids into the dead town for scrap, food and new people. Horde nights test the walls. On day 30 a convoy arrives, and your ending depends on how you did.
+Um jogo de sobrevivência zumbi visto de cima, em Godot 4.7 (GDScript), para celular (Android e iOS) e computador. Você joga com Ruth, uma sobrevivente que invade uma prisão tomada pelos mortos com três aliados e a limpa. Depois, você comanda a prisão como base por 30 dias: distribui tarefas, reforça a cerca, posta guardas e faz saques na cidade morta em busca de sucata, comida e novos sobreviventes. As noites de horda testam as muralhas. No dia 30 chega um comboio, e o seu final depende de como você se saiu.
 
 ![A base by day](site/img/01-base-day-overview.jpg)
 
@@ -10,45 +10,52 @@ A top-down zombie survival game in Godot 4.7 (GDScript). You play Ruth, a surviv
 | ![Rain](site/img/04-rain-on-the-base.jpg) | ![Base screen](site/img/05-base-screen-projects.jpg) |
 | ![Raid on a residential street](site/img/06-raid-town-residential.jpg) | ![Raid at the stadium](site/img/07-raid-stadium.jpg) |
 
-Play it in the browser on itch.io: <https://jafforge.itch.io/last-bell>. More screenshots are in [`site/`](site/index.html).
+## Origem e crédito
 
-## Run it
+Este jogo é uma adaptação de **[Last Bell](https://github.com/jafforgehq/last-bell)**, de Fedja Hadziselimovic. O código original é licenciado em MIT e a arte em CC BY 4.0 (veja [`LICENSE.md`](LICENSE.md) — o crédito "Last Bell by Fedja Hadziselimovic" é obrigatório). Sobre essa base foram feitos: novo nome e identidade visual, controles de toque para celular e presets de exportação para Android e iOS.
 
-You need [Godot 4.7](https://godotengine.org/download) (standard build, no .NET).
+## Rodar o jogo
 
-```bash
-git clone https://github.com/jafforgehq/last-bell.git
-cd last-bell
-godot --headless --path . --import   # first run only: imports the assets
-godot --path .                       # or open the folder in the Godot editor and press F5
-```
-
-## Controls
-
-Move with W A S D (X to run), aim with the right mouse button or Shift, fire with the left button, R reloads, F swings, E uses what the prompt says, Tab or I opens the backpack, B opens the Base screen. The Esc menu has a full Controls page.
-
-## Tests
+Você precisa do [Godot 4.7](https://godotengine.org/download) (build padrão, sem .NET).
 
 ```bash
-godot --headless --path . --script res://tests/run.gd              # about 4,400 checks
-godot --headless --path . --script res://tests/run.gd -- --only=NAME   # one file
+git clone <url-do-seu-repositorio>.git
+cd 30-dias-de-cerco
+godot --headless --path . --import   # só na primeira vez: importa os recursos
+godot --path .                       # ou abra a pasta no editor do Godot e aperte F5
 ```
 
-## Project layout
+## Controles
 
-| Folder | What is in it |
+**Teclado e mouse (computador):** mova com W A S D (X para correr), mire com o botão direito do mouse ou Shift, atire com o botão esquerdo, R recarrega, F golpeia, E usa o que o aviso indicar, Tab ou I abre a mochila, B abre a tela da Base. O menu Esc tem a página completa de controles.
+
+**Toque (celular):** joystick virtual à esquerda para andar, joystick virtual à direita para mirar, e botões na tela para Atirar, Mirar, Recarregar, Agir (E), Golpear (F) e Correr. Os controles de toque aparecem automaticamente em aparelhos com tela de toque (ou com o argumento `--touch` no computador, para testar).
+
+## Testes
+
+```bash
+godot --headless --path . --script res://tests/run.gd              # cerca de 4.400 verificações
+godot --headless --path . --script res://tests/run.gd -- --only=NAME   # um arquivo só
+```
+
+## Exportar para celular
+
+Os presets de exportação para **Android** e **iOS** estão em `export_presets.cfg`. Para exportar de verdade ainda é preciso:
+
+- **Android:** baixar os modelos de exportação (export templates) do Godot 4.7 e ter o Android SDK com as ferramentas de build.
+- **iOS:** um Mac com Xcode — o iOS não pode ser exportado a partir do Linux.
+
+## Estrutura do projeto
+
+| Pasta | O que tem dentro |
 | --- | --- |
-| `scripts/` | Game code: `sim/` (rules), `prison/` (the prison base and raids), `town/`, `ui/`, `render/`, `audio/` |
-| `scenes/` | Godot scenes |
-| `assets/` | Sprites, tiles, sounds, fonts and data. Sprites are drawn by scripts in `tools/` (Pillow, NumPy), not by AI image services |
-| `tests/` | Headless test suite |
-| `tools/` | Asset generators, audits, capture and balance scripts |
-| `docs/` | Design notes, audits and specs. `docs/DEV_NOTES.md` is the long development log, `STATUS.md` the current state |
+| `scripts/` | Código do jogo: `sim/` (regras), `prison/` (a base na prisão e os saques), `town/`, `ui/` (inclui `ui/touch_controls.gd`, os controles de toque), `render/`, `audio/` |
+| `scenes/` | Cenas do Godot |
+| `assets/` | Sprites, tiles, sons, fontes e dados. Os sprites são desenhados por scripts em `tools/` (Pillow, NumPy), não por serviços de imagem por IA |
+| `tests/` | Suíte de testes headless |
+| `tools/` | Geradores de recursos, auditorias e scripts de balanceamento |
+| `docs/` | Notas de projeto, auditorias e especificações (em inglês, herdadas do projeto original) |
 
-## Contributing
+## Licença
 
-Issues and pull requests are welcome. Run the test suite before sending a change and keep new art code-drawn or under a licence that fits [`LICENSE.md`](LICENSE.md).
-
-## Licence
-
-Code is MIT ([`LICENSE`](LICENSE)). Art and audio made for the game are CC BY 4.0. Fonts are OFL, the recorded sounds are Kenney CC0. [`LICENSE.md`](LICENSE.md) has the full table, including one set of sounds that is deliberately left out of this repository.
+Código em MIT ([`LICENSE`](LICENSE)). Arte e áudio feitos para o jogo em CC BY 4.0. Fontes em OFL, sons gravados Kenney em CC0. [`LICENSE.md`](LICENSE.md) tem a tabela completa.
