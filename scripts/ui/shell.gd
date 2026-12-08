@@ -459,7 +459,7 @@ func continue_game() -> bool:
 
 ## Loads the save at `path` if it can be; if not it says why (a damaged or foreign save is
 ## never loaded, and the game that is running goes on). A save of another version gets the card
-## (`open_old_save`): "This save is from an older version of Last Bell and cannot be continued."
+## (`open_old_save`): "This save is from an older version of 30 Dias de Cerco and cannot be continued."
 func load_slot(path: String) -> bool:
 	var info := SaveGame.peek(path)
 	if not bool(info.get("ok", false)):

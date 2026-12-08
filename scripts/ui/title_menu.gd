@@ -15,7 +15,7 @@ const PrisonSave := preload("res://scripts/prison/prison_save.gd")    # the pris
 const Meta := preload("res://scripts/prison/prison_meta.gd")    # the daily seed and the milestones
 
 const BuildInfo := preload("res://scripts/build_info.gd")
-const TAGLINE := "Hold the schoolyard for thirty nights."
+const TAGLINE := "Hold the prison for thirty days."
 ## The small tag of the demo's title (round 26).
 const DEMO_TAG := "DEMO: THE FIRST THREE NIGHTS"
 ## What the Orientation Day line says under its name: it teaches the game as it is played (the survivor you walk and shoot with,
@@ -174,7 +174,7 @@ func _add(list: Control, key: String, b: Button, action: Callable) -> void:
 	items[key] = b
 
 
-## The mark: a brass bell, and LAST BELL in big condensed capitals (BELL in gold) with the
+## The mark: a brass bell, and 30 DIAS DE CERCO in big condensed capitals (DE CERCO in gold) with the
 ## tagline under it. In a short window the words and the bell are smaller (see _layout).
 func _build_logo() -> Control:
 	var box: VBoxContainer = hud._vbox(6)
@@ -185,7 +185,7 @@ func _build_logo() -> Control:
 	top.add_child(bell)
 	var words: VBoxContainer = hud._vbox(-16)
 	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for pair in [["LAST", hud.INK], ["BELL", hud.ACCENT]]:
+	for pair in [["30 DIAS", hud.INK], ["DE CERCO", hud.ACCENT]]:
 		var l: Label = hud._label(String(pair[0]), Fonts.cond(700, 3), 72, pair[1])
 		l.add_theme_constant_override("outline_size", 9)
 		l.add_theme_color_override("font_outline_color", Color(0.04, 0.032, 0.025, 0.92))
@@ -206,7 +206,7 @@ func _build_logo() -> Control:
 		demo_tag = hud._label(DEMO_TAG, Fonts.cond(700, 3), 15, hud.ACCENT)
 		demo_tag.add_theme_constant_override("outline_size", 5)
 		demo_tag.add_theme_color_override("font_outline_color", Color(0.03, 0.025, 0.02, 0.85))
-		demo_tag.tooltip_text = "The first three nights of the full game: thirty nights, a convoy at the last bell"
+		demo_tag.tooltip_text = "The first three days of the full game: thirty days, a convoy on day 30"
 		box.add_child(demo_tag)
 	return box
 

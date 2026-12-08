@@ -9,8 +9,8 @@ var new_button: Button
 var close_button: Button
 
 const WORDS := {
-	"older": "This save is from an older version of Last Bell and cannot be continued. Start a new game.",
-	"newer": "This save is from a newer version of Last Bell and cannot be continued here. Start a new game.",
+	"older": "This save is from an older version of 30 Dias de Cerco and cannot be continued. Start a new game.",
+	"newer": "This save is from a newer version of 30 Dias de Cerco and cannot be continued here. Start a new game.",
 	"damaged": "This save is damaged and cannot be continued. Start a new game.",
 	"missing": "There is no save there to continue. Start a new game.",
 }

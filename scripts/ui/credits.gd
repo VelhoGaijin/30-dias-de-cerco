@@ -4,13 +4,14 @@ extends "res://scripts/ui/menu_screen.gd"
 const OneHouse := preload("res://scripts/town/one_house.gd")
 
 ## The school's line (`--school`, the demo and a test's stand-in for the game); the real game says the town's (`OneHouse.text("words.tagline")`).
-const TAGLINE := "Hold the schoolyard for thirty nights."
+const TAGLINE := "Hold the prison for thirty days."
 ## [what, who]. The font's line is the one its licence file carries.
 const ENTRIES := [
 	["Engine", "Godot 4.7, under the MIT licence"],
 	["Type", "Barlow, by The Barlow Project Authors, under the SIL Open Font Licence 1.1"],
 	["Sound", "Recordings from Kenney's Impact Sounds, RPG Audio and Interface Sounds (CC0); the rest synthesised in-house"],
 	["Pictures", "Drawn in-house, in code and in Blender"],
+	["Based on", "Last Bell by Fedja Hadziselimovic (MIT code, CC BY 4.0 art)"],
 ]
 const THANKS := "Thank you for playing."
 
@@ -23,7 +24,7 @@ func _init() -> void:
 
 
 func _build_body() -> void:
-	var name_label: Label = hud._label("LAST BELL", Fonts.cond(700, 3), 34, hud.ACCENT)
+	var name_label: Label = hud._label("30 DIAS DE CERCO", Fonts.cond(700, 3), 34, hud.ACCENT)
 	body.add_child(name_label)
 	body.add_child(note(OneHouse.text("words.tagline", TAGLINE) if OneHouse.town_start(shell.main) else TAGLINE, ink2(), 15))
 	body.add_child(line())
